@@ -182,7 +182,27 @@
   width: 100%;
 }
 
-.booru-tag-browser-page .VPDoc h1 {
+.Layout.booru-tag-browser-page .VPDoc .content {
+  padding-bottom: 0 !important;
+}
+
+.booru-tag-browser-page .VPDoc .vp-doc > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.booru-tag-browser-page .VPDoc h1,
+.booru-tag-browser-page .VPDoc .vp-doc > div > p,
+.booru-tag-browser-page .VPDoc .vp-doc > div > .custom-block {
+  flex: none;
   margin: 0 auto 12px;
   max-width: 1440px;
+  width: 100%;
+}
+
+.booru-tag-browser-page .VPDoc .vp-doc > div > .custom-block.details[open] {
+  max-height: 30vh;
+  overflow-y: auto;
 }

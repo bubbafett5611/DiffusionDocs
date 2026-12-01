@@ -29,6 +29,22 @@ A sampler is the numerical method used to update the current sample from one ste
 
 The difference matters because two workflows can share a sampler name but use different noise schedules. They may both be "Euler" or "DPM++" in the UI while still taking different paths through noise levels.
 
+## Common Names
+
+| Type | Examples |
+| --- | --- |
+| Deterministic samplers | Euler, DDIM, DPM++ 2M, UniPC |
+| Stochastic samplers | Euler a, DPM++ 2M SDE, DPM++ SDE |
+| Schedulers | normal, simple, Karras, exponential, sgm_uniform, beta |
+
+Older AUTOMATIC1111 versions combined both into one name, such as "DPM++ 2M Karras" (the DPM++ 2M sampler with the Karras schedule). Newer AUTOMATIC1111, Forge, and ComfyUI show them as separate settings.
+
+::: info Diffusers Uses "Scheduler" Differently
+In the Hugging Face Diffusers library, a "scheduler" class such as `EulerDiscreteScheduler` is what most UIs call the sampler, and it also holds the noise-schedule options (for example `use_karras_sigmas`). When reading Diffusers code, map its scheduler to both settings.
+:::
+
+Flow-matching models such as SD 3.5, FLUX.1, and many newer models are usually run with Euler-style samplers and schedulers such as simple or beta, often with a model-specific "shift" value. Older SD 1.5 and SDXL habits such as "DPM++ 2M Karras" do not always carry over. See [Denoising Theory](../theory/denoising.md#flow-matching).
+
 ## What Changes When You Switch Them?
 
 Changing the sampler or scheduler can affect:
@@ -57,7 +73,7 @@ Good comparison habits:
 
 ## Advanced Detail: Determinism And Ancestral Noise
 
-Some samplers are deterministic for a fixed seed and settings. Others add extra noise during sampling, often described as ancestral behavior. Ancestral samplers can produce lively variation, but they may be harder to reproduce exactly across tools.
+Some samplers are deterministic for a fixed seed and settings. Others add fresh noise at each step: ancestral samplers (often marked with "a", as in Euler a) and SDE variants. Ancestral samplers can produce lively variation, but they may be harder to reproduce exactly across tools.
 
 Even deterministic workflows may differ between backends because of floating-point precision, hardware kernels, scheduler implementation, library versions, or hidden preprocessing.
 

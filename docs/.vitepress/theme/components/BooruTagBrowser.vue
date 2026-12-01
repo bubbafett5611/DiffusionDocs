@@ -342,7 +342,9 @@ onBeforeUnmount(() => {
 .booru-browser {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--vp-nav-height, 64px) - 92px);
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   margin: 0 auto;
   max-width: 1440px;
   border: 1px solid var(--vp-c-divider);
@@ -594,10 +596,6 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 860px) {
-  .booru-browser {
-    height: calc(100vh - var(--vp-nav-height, 64px) - 84px);
-  }
-
   .booru-browser__header,
   .booru-browser__body {
     grid-template-columns: 1fr;

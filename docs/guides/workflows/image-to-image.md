@@ -44,7 +44,7 @@ desired subject or scene, intended style, important changes, lighting or mood
 | Symptom | Likely Fix |
 | --- | --- |
 | Input disappears | Lower denoising strength |
-| Too little changes | Raise strength or simplify input |
+| Too little changes | Raise strength or describe the intended change in the prompt |
 | Prompt ignored | Remove conflicting visual details or controls |
 | Texture becomes muddy | Use fewer refinement passes or a better base |
 | Identity/pose drifts | Use lower strength or structural conditioning |

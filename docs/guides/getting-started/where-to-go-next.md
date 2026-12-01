@@ -42,10 +42,11 @@ Go to LoRAs and model pages when you need a model or adapter to provide knowledg
 
 Useful topics to learn:
 
-- [checkpoint selection](../../reference/models/checkpoint-formats.md)
+- [model families](../../reference/models/model-families.md)
+- [checkpoint formats](../../reference/models/checkpoint-formats.md)
 - [LoRA compatibility](../loras/compatibility.md)
 - [LoRA weights and trigger words](../loras/trigger-words-and-weights.md)
-- [embeddings](../../reference/glossary/#embedding)
+- [embeddings](./common-terms.md#embedding)
 - [model architecture compatibility](../../reference/models/compatibility.md)
 
 ## If Images Look Wrong

@@ -162,7 +162,7 @@ const referenceSidebar = [
     text: 'Theory',
     items: [
       { text: 'Overview', link: '/reference/theory/' },
-      { text: 'Denoising', link: '/reference/theory/denoising' },
+      { text: 'Denoising Theory', link: '/reference/theory/denoising' },
       { text: 'Latent Diffusion', link: '/reference/theory/latent-diffusion' },
       { text: 'Classifier-Free Guidance', link: '/reference/theory/classifier-free-guidance' },
       { text: 'Text Encoders', link: '/reference/theory/text-encoders' }
@@ -219,6 +219,7 @@ export default defineConfig({
       {
         text: 'Guides',
         items: [
+          { text: 'All Guides', link: '/guides/' },
           { text: 'Getting Started', link: '/guides/getting-started/introduction' },
           { text: 'Workflows', link: '/guides/workflows/' },
           { text: 'Prompting', link: '/guides/prompting/' },
@@ -228,6 +229,7 @@ export default defineConfig({
       {
         text: 'Reference',
         items: [
+          { text: 'All Reference', link: '/reference/' },
           { text: 'Concepts', link: '/reference/concepts/' },
           { text: 'Models', link: '/reference/models/' },
           { text: 'Tools', link: '/reference/tools/' },

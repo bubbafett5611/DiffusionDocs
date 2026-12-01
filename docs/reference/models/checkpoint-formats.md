@@ -13,6 +13,19 @@ File extension alone does not guarantee compatibility. Check the model family, a
 - Some model families use multiple files rather than one monolithic checkpoint.
 - Tools may support a format but not every architecture that can be stored in it.
 
+## Common File Types
+
+| Extension | What It Is | Notes |
+| --- | --- | --- |
+| `.safetensors` | Plain tensor storage | Cannot run code when loaded; the common default |
+| `.ckpt`, `.pt`, `.pth`, `.bin` | Python pickle-based files | Loading can execute arbitrary code |
+| `.gguf` | Quantized tensor container | Needs a loader that supports it, such as a GGUF extension or node |
+| Diffusers folder | Directory of per-component files | Used by the Diffusers library and tools built on it |
+
+Newer models are often distributed as **split files**: the diffusion model, text encoder(s), and VAE as separate downloads, each loaded by its own loader. A "checkpoint" in older SD 1.5 and SDXL workflows usually bundled all three.
+
+Precision variants such as FP16, BF16, and FP8 hold the same model at different numeric precision. Lower precision reduces file size and memory use, and can slightly change output.
+
 ## Format Concerns
 
 Diffusion ecosystems use several storage conventions. Some files are general tensor containers. Others are packaged for a particular runtime or UI. The important question is not only "can this file be opened?" but "does this tool understand the architecture and metadata inside it?"
@@ -27,7 +40,7 @@ Diffusion ecosystems use several storage conventions. Some files are general ten
 
 ## Safe Loading And Trust
 
-Prefer safer tensor formats when available and download models from sources with clear provenance. Avoid executing unknown code from model repositories unless you understand what the tool is doing. Model files are often shared informally, and metadata can be incomplete, misleading, or stripped.
+Prefer `.safetensors` when available, because pickle-based files can run code when loaded, and download models from sources with clear provenance. Avoid executing unknown code from model repositories unless you understand what the tool is doing. Model files are often shared informally, and metadata can be incomplete, misleading, or stripped.
 
 ## Conversion Caveats
 

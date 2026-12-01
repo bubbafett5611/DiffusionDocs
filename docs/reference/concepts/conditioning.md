@@ -3,7 +3,7 @@
 Conditioning is information used to steer generation. Text prompts are conditioning, but they are not the only kind.
 
 ::: tip Quick Take
-Conditioning tells the denoising process what to move toward. It can come from text, images, masks, pose maps, depth maps, LoRAs, embeddings, or other controls.
+Conditioning tells the denoising process what to move toward. It can come from text, images, masks, pose maps, depth maps, embeddings, or other controls.
 :::
 
 ## Conditioning Flow
@@ -23,7 +23,11 @@ flowchart LR
 - image-to-image inputs
 - inpainting masks
 - pose, depth, edge, or segmentation maps
-- LoRAs and embeddings
+- textual inversion embeddings, which act through the text encoder
+
+::: info LoRAs Are Not Conditioning
+A LoRA changes the model's weights rather than adding a new input. It does not steer one generation the way a prompt or control map does; it changes how the model interprets all of its conditioning.
+:::
 
 ## What Conditioning Does
 

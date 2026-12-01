@@ -10,6 +10,17 @@ Use weighting sparingly. If a concept is missing, first try clearer wording, a b
 
 Weighting syntax is tool-specific. Parentheses, brackets, numeric weights, and emphasis tokens do not behave identically across UIs or model families.
 
+## Syntax By Tool
+
+| Tool | Example | Notes |
+| --- | --- | --- |
+| AUTOMATIC1111, Forge | `(red coat:1.2)` | `(word)` ≈ ×1.1, `[word]` ≈ ÷1.1 |
+| ComfyUI | `(red coat:1.2)` | Same syntax, different math |
+| InvokeAI | `(red coat)1.2` or `red+` | Uses Compel syntax |
+| Diffusers | none built in | Add a library such as Compel |
+
+Even where the syntax matches, the effect may not. AUTOMATIC1111 and ComfyUI implement weights differently, so `1.2` in one is not the same strength as `1.2` in the other. Weighting also tends to be less predictable on models with T5 or language-model text encoders, such as FLUX.1, than on CLIP-based SD 1.5 and SDXL models.
+
 ## Common Failure Modes
 
 - overcooked contrast or texture

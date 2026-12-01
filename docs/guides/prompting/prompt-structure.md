@@ -30,7 +30,7 @@ a blue ceramic teapot on a wooden kitchen table, morning window light, simple ba
 
 The model receives encoded conditioning, not a neatly parsed outline. Still, clear prompt order helps you write and debug. Put the subject and scene before decorative details.
 
-Weak structure:
+Weak structure for a general-purpose model:
 
 ```text
 masterpiece, intricate, cinematic, beautiful, dramatic, award winning, blue ceramic teapot
@@ -41,6 +41,20 @@ Clearer structure:
 ```text
 a blue ceramic teapot on a wooden kitchen table, morning window light, simple background, soft ceramic glaze
 ```
+
+::: info Quality Tags Are Model-Specific
+Generic boosters like "masterpiece" add little to most general-purpose models. Some fine-tunes, however, were trained with specific quality or score tags, such as `score_9` in Pony Diffusion-based SDXL models or `masterpiece, best quality` in many Illustrious and NoobAI derivatives. On those models the tags do work. Check the model card.
+:::
+
+## Tags Or Natural Language?
+
+Models differ in what kind of prompt text they were trained on:
+
+- **Tag-trained models** learned from comma-separated image-board tags. Many SDXL anime derivatives work best with prompts like `1girl, long hair, school uniform, outdoors, cherry blossoms`. Exact tag spelling matters; the [Booru Tag Browser](../../booru-tag-browser.md) can help.
+- **Natural-language models** learned from descriptive captions. FLUX.1, SD 3.5, and Krea 2 respond better to full sentences that describe relationships, lighting, and composition.
+- **Mixed models** such as [Anima](../../reference/models/anima.md) accept both, often with tags first and a descriptive sentence after.
+
+Check the model card to see which style a model expects. See [Model-Specific Behavior](./model-specific-behavior.md) for more.
 
 ## Use Specific Nouns And Relationships
 

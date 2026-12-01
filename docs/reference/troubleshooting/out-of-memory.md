@@ -9,19 +9,10 @@ Lower resolution, batch size, and heavy extras first. Those are usually the fast
 ## Common Causes
 
 - image size too large
-- batch count too high
+- batch size too high (batch count runs images one after another and usually does not raise peak memory)
 - high-resolution fix or upscaling enabled
 - large model or multiple models loaded
 - memory-heavy extensions or custom nodes
-
-## Fixes
-
-- reduce width and height
-- set batch size to 1
-- disable upscaling or high-resolution passes
-- unload unused models
-- use memory-saving options supported by your tool
-- restart the UI if memory is fragmented or stuck
 
 ## What Uses Memory
 
@@ -34,7 +25,7 @@ Memory pressure comes from several places:
 - upscaling or high-resolution passes
 - previews, caches, extensions, or custom nodes
 
-Large models, high resolutions, and multiple loaded components can combine quickly. A workflow that fits at 768x768 may fail at 1536x1536 because memory does not grow linearly in the way users expect.
+Large models, high resolutions, and multiple loaded components can combine quickly. Doubling width and height quadruples the number of latent pixels. Without memory-efficient attention, attention memory grows roughly with the square of that count, so a workflow that fits at 768x768 can fail at 1536x1536 by a wide margin.
 
 ## Fastest Reductions
 
@@ -45,7 +36,8 @@ Try these before changing obscure launch flags:
 3. Disable high-resolution fix, tiled upscale, or second-pass refinement.
 4. Remove extra control models and unused LoRAs.
 5. Close other GPU-heavy applications.
-6. Restart the UI to clear stuck allocations.
+6. Unload unused models.
+7. Restart the UI to clear stuck allocations.
 
 ## Advanced Options
 

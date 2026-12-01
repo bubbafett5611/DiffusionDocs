@@ -38,11 +38,7 @@ Prompt syntax varies by tool and model family. Weighting, emphasis, negative pro
 
 A negative prompt is conditioning that tells some workflows what to avoid. It is common in Stable Diffusion interfaces, but not every model family uses negative prompting in the same way.
 
-Negative prompts are best treated as a steering tool, not a guaranteed filter.
-
-::: warning Prompt Syntax Is Not Universal
-Parentheses, weights, special tokens, negative prompts, and trigger words can behave differently depending on the UI, model family, and text encoder. Be careful when copying syntax between tools.
-:::
+Negative prompts are best treated as a steering tool, not a guaranteed filter. They have no effect when CFG is set to 1, which is common with distilled and turbo models.
 
 ## Sampler
 
@@ -62,13 +58,13 @@ A seed initializes the random noise used for generation. Reusing a seed can help
 
 ## Steps
 
-Steps are the number of denoising iterations. More steps can improve an image up to a point, but excessive steps can waste time or change the image in unwanted ways.
+Steps are the number of denoising iterations. More steps can improve an image up to a point. With deterministic samplers such as Euler or DPM++ 2M, extra steps mostly converge toward the same image with diminishing returns. With ancestral or SDE samplers, the image can keep changing as steps increase.
 
 ## CFG Or Guidance Scale
 
 Classifier-free guidance, often shown as CFG or guidance scale, controls how strongly the generation follows prompt conditioning in many diffusion workflows.
 
-Very low values may ignore the prompt. Very high values can create harsh contrast, artifacts, or overcooked details. Useful ranges depend on the model and sampler.
+Very low values weaken prompt adherence. Very high values can create harsh contrast, artifacts, or overcooked details. Useful ranges depend on the model and sampler.
 
 ## LoRA
 
@@ -83,7 +79,7 @@ An embedding, sometimes called a textual inversion embedding, is a learned token
 Embeddings are usually tied to specific model families or text encoders.
 
 ::: details LoRA Or Embedding?
-A LoRA modifies model behavior through an adapter. An embedding changes conditioning through learned text tokens. Both can steer output, but they plug into the workflow differently and have different compatibility limits.
+A LoRA adds small learned changes to the model's weights. An embedding changes conditioning through learned text tokens and leaves the model weights untouched. Both can steer output, but they plug into the workflow differently and have different compatibility limits.
 :::
 
 ## Inpainting

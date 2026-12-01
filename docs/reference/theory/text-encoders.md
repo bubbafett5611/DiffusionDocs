@@ -17,13 +17,22 @@ Text encoders affect:
 - how concepts are represented
 - compatibility with adapters
 
-## Practical Consequences
-
-A LoRA or embedding may depend on a specific text encoder. Prompt syntax or trigger words from one model family may not work in another.
-
 ::: info Prompting Is Not Just Words
 The same visible prompt can become different conditioning when processed by different tokenizers or text encoders.
 :::
+
+## Encoders By Model Family
+
+| Family | Text Encoder(s) |
+| --- | --- |
+| SD 1.5 | CLIP ViT-L/14 |
+| SDXL | CLIP ViT-L + OpenCLIP ViT-bigG |
+| SD 3.5 | CLIP-L, CLIP-G, T5-XXL |
+| FLUX.1 | CLIP-L, T5-XXL |
+| Anima | Qwen3 0.6B |
+| Krea 2 | Qwen3-VL-4B-Instruct |
+
+CLIP encoders were trained to match images with short captions and have a 77-token context window. Larger language-model encoders such as T5-XXL and Qwen handle longer, more grammatical descriptions, which is one reason newer models follow detailed natural-language prompts better. See [Model Families](../models/model-families.md) for more detail.
 
 ## Tokenization
 
@@ -37,14 +46,19 @@ Textual inversion embeddings and similar learned tokens are tied to a text encod
 
 Prompt syntax also sits partly outside the text encoder. Parentheses, weights, emphasis syntax, and prompt chunking are often implemented by the UI or backend before text reaches the encoder. Copying syntax between tools is risky unless they share the same parser behavior.
 
+For example, AUTOMATIC1111-style UIs split long prompts into 75-token chunks for CLIP models and provide a `BREAK` keyword to start a new chunk. That is UI behavior, not a property of CLIP itself.
+
 ## Multiple Encoders
 
 Some model families use more than one text encoder. This can improve expressiveness, but it also makes compatibility more complex. A model may expect specific encoder outputs, token limits, pooled embeddings, or conditioning formats.
 
-Advanced pipelines may expose encoder choices, clip-skip-like settings, pooled conditioning, or prompt fields that feed different encoders. Hosted tools often hide these details.
+Advanced pipelines may expose encoder choices, clip-skip settings, pooled conditioning, or prompt fields that feed different encoders. Hosted tools often hide these details.
+
+"Clip skip" uses an earlier CLIP layer's output instead of the last one. Clip skip 2 (the penultimate layer) is a common convention for some SD 1.5 anime checkpoints, because they were trained that way. It has no meaning for models whose encoders are not CLIP.
 
 ## Practical Consequences
 
+- Expect LoRAs, embeddings, and trigger words to depend on the text encoder they were trained with.
 - Use model-specific prompting notes when available.
 - Avoid assuming negative prompts or weighting syntax are universal.
 - Check whether an embedding was trained for your model family.

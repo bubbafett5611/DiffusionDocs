@@ -10,7 +10,8 @@ Simplify the prompt and composition before trying complex negative prompts.
 
 - unclear subject count
 - prompt repeats the same concept many ways
-- image size or aspect ratio encourages extra copies
+- image size far above the model's native resolution, such as SD 1.5 at 1024×1024 or SDXL at 2048×2048
+- extreme aspect ratios that give the model room for extra copies
 - LoRA or style adapter overemphasizes a motif
 - seed produces an unstable composition
 
@@ -18,6 +19,7 @@ Simplify the prompt and composition before trying complex negative prompts.
 
 - state the count plainly
 - remove duplicate prompt terms
+- generate near the model's native size, then use a [two-pass upscale](../../guides/workflows/upscaling-refinement.md) for larger output
 - change seed
 - adjust framing or aspect ratio
 - reduce LoRA weight

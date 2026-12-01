@@ -14,7 +14,8 @@ Most diffusion tools expose the same underlying ideas through different interfac
 - conditioning that steers the prediction
 - a sampler and scheduler that decide the denoising path
 - a latent or pixel representation being updated
-- optional adapters such as LoRAs, embeddings, VAEs, or control models
+- a VAE that converts between pixels and latents
+- optional adapters such as LoRAs, embeddings, or control models
 
 Understanding those pieces makes tool-specific tutorials easier to translate. It also makes troubleshooting less random: instead of changing every setting at once, you can ask which part of the system is probably responsible.
 

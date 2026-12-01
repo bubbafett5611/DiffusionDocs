@@ -96,8 +96,6 @@ Once basic text-to-image works, add one workflow feature at a time:
 - upscaling for larger final images
 - ControlNet-style inputs for pose, depth, edges, or layout
 
-If a complex workflow breaks, simplify it until the failure disappears. Then add pieces back one at a time.
-
 ::: tip Troubleshooting Habit
 When a workflow fails, reduce it until the problem disappears. Then add pieces back one by one. This is slower than guessing once, but much faster than guessing forever.
 :::

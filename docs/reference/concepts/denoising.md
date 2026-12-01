@@ -48,5 +48,5 @@ Training teaches a network to solve denoising predictions across many noise leve
 This separation explains why the same checkpoint can look different under different samplers. The model is the same, but the path through denoising is different.
 
 ::: info Related Reading
-For deeper implementation detail, see [Denoising](../theory/denoising.md) in the theory section and [Samplers And Schedulers](./samplers-and-schedulers.md).
+For deeper implementation detail, see [Denoising Theory](../theory/denoising.md) and [Samplers And Schedulers](./samplers-and-schedulers.md).
 :::

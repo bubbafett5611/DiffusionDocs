@@ -44,10 +44,10 @@ Avoid adding terms that contradict the positive prompt. If the positive prompt a
 
 ## When To Avoid Negative Prompts
 
-Some workflows do not support negative prompts, and some model families respond poorly to older negative-prompt habits. If a tool says negative prompts are unsupported, do not assume an empty field is equivalent to a Stable Diffusion WebUI negative prompt.
+Some workflows do not support negative prompts, and some model families respond poorly to older negative-prompt habits. Models that run with CFG at 1, including guidance-distilled models such as FLUX.1 [dev] and few-step turbo or distilled models, skip the negative branch entirely, so the negative prompt has no effect. If a tool says negative prompts are unsupported, do not assume an empty field is equivalent to a Stable Diffusion WebUI negative prompt.
 
 ## Advanced Detail: Negative Conditioning
 
-In many classifier-free guidance workflows, the negative prompt influences the prediction used as the less-desired conditioning path. It shifts denoising away from patterns associated with the negative text, but it does not erase pixels after generation.
+In most classifier-free guidance implementations, the negative prompt replaces the empty "unconditional" prompt. Each step compares the prediction for your prompt with the prediction for the negative prompt and moves further away from the negative one. It shifts denoising away from patterns associated with the negative text, but it does not erase pixels after generation. See [Classifier-Free Guidance](../../reference/theory/classifier-free-guidance.md) for the formula.
 
 This is why negative prompts can reduce a tendency without guaranteeing removal.

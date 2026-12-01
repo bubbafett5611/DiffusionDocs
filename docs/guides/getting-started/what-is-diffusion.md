@@ -30,7 +30,8 @@ Common forms include:
 - input images
 - masks for inpainting
 - pose, depth, edge, or segmentation maps
-- LoRAs and other adapters
+
+LoRAs are related but different: they modify the model's weights, which changes how the model responds to all of these inputs.
 
 Text prompting is only one form of conditioning. Image-to-image, inpainting, ControlNet-style guidance, and regional prompting all add more constraints to the denoising process.
 

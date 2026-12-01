@@ -1,6 +1,6 @@
 # Getting Started
 
-Diffusion models generate images by gradually turning noise into an image that matches conditioning. In everyday use, that conditioning is often a text prompt, but it can also include reference images, masks, depth maps, poses, LoRAs, or other guidance.
+Diffusion models generate images by gradually turning noise into an image that matches conditioning. In everyday use, that conditioning is often a text prompt, but it can also include reference images, masks, depth maps, poses, or other guidance.
 
 This section gives you enough vocabulary and workflow structure to understand what your tool is doing, why results change, and where to look when something fails.
 

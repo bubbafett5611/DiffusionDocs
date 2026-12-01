@@ -44,6 +44,15 @@ Because latents are learned, they carry assumptions from the training setup:
 
 Using the wrong VAE or latent scaling can produce washed-out colors, strange contrast, noisy detail, or broken decoding.
 
+Concrete examples:
+
+| Family | Latent Channels | 1024×1024 Image Becomes |
+| --- | --- | --- |
+| SD 1.5, SDXL | 4 | 128×128×4 |
+| SD 3.5, FLUX.1 | 16 | 128×128×16 |
+
+These VAEs reduce each side by 8×. SD 1.5 and SDXL both use 4 channels, but their VAEs are still not interchangeable because they were trained differently. Image dimensions usually need to be a multiple of 8, and many models work best at multiples of 16 or 64.
+
 ## Practical Effects
 
 Latent-space workflows affect everyday settings:
