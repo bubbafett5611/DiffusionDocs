@@ -26,6 +26,42 @@ Model family can affect:
 - Are LoRAs or embeddings available for it?
 - What license or usage terms apply?
 
+## Common Open-Weight Families
+
+The table below is a starting map, not a ranking. It lists widely used open-weight families and the details that most often decide compatibility. Always confirm specifics on the model card for the exact version you download.
+
+| Family | Backbone | Text Encoder(s) | Native Size |
+| --- | --- | --- | --- |
+| Stable Diffusion 1.5 | UNet | CLIP ViT-L/14 | 512×512 |
+| SDXL | UNet | CLIP ViT-L + OpenCLIP ViT-bigG | 1024×1024 |
+| Stable Diffusion 3.5 | MMDiT transformer | CLIP-L, CLIP-G, T5-XXL | ~1 megapixel |
+| FLUX.1 | Rectified-flow transformer | CLIP-L, T5-XXL | ~1 megapixel |
+
+LoRAs, embeddings, and control models trained for one row generally do not work on another row, even when both load in the same tool.
+
+### Stable Diffusion 1.5
+
+An early, widely fine-tuned latent diffusion model from Stability AI's Stable Diffusion line. It is small enough to run on modest GPUs and still has a large archive of community checkpoints and LoRAs. It was trained around 512×512, so larger images usually need a hires-fix or upscale pass. License: CreativeML Open RAIL-M.
+
+### SDXL
+
+A larger UNet model with two text encoders and a 1024×1024 training target. SDXL has a very large ecosystem of fine-tunes. Several popular anime and illustration checkpoints, such as Pony Diffusion V6 XL, Illustrious-XL, and NoobAI-XL, are SDXL derivatives. They share SDXL's architecture but have shifted prompt conventions (often [booru-style tags](../../booru-tag-browser.md)), so LoRAs may transfer between them only partially. License: CreativeML Open RAIL++-M for the base model; derivatives can add their own terms.
+
+### Stable Diffusion 3.5
+
+A transformer-based family (Multimodal Diffusion Transformer, or MMDiT) with three text encoders, including the T5-XXL language model. It uses a 16-channel latent space, so SD 1.5/SDXL VAEs and LoRAs do not apply. Released under the Stability AI Community License, which has revenue-based conditions for commercial use.
+
+### FLUX.1
+
+A family from Black Forest Labs built on a 12-billion-parameter rectified-flow transformer with CLIP-L and T5-XXL text encoders and a 16-channel VAE. Variants differ in license and intended use:
+
+- **FLUX.1 [schnell]**: few-step distilled variant, Apache 2.0.
+- **FLUX.1 [dev]**: guidance-distilled variant under the FLUX.1 [dev] Non-Commercial License.
+- **FLUX.1 Kontext [dev]**: image-editing variant guided by a reference image and instruction.
+- **FLUX.1 Krea [dev]**: an aesthetics-focused variant developed with Krea.
+
+Guidance-distilled FLUX.1 models use a separate "distilled guidance" value rather than classic classifier-free guidance, and typically run with CFG at 1, which also means negative prompts have no effect unless a workflow adds true CFG back. See [Classifier-Free Guidance](../theory/classifier-free-guidance.md).
+
 ## Base Models, Fine-Tunes, And Derivatives
 
 A base model is a broad foundation trained to support many prompts. A fine-tune continues training from a base model to shift behavior toward a domain, style, subject type, or workflow. A derivative may include merges, distillation, quantization, or other transformations.
