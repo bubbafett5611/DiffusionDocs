@@ -39,6 +39,7 @@ Editing is model-specific. Some open-weight options:
 - **FLUX.1 Kontext [dev]**: FLUX.1-family editing model that takes one input image and an instruction. See [Model Families](../../reference/models/model-families.md#flux-1).
 - **FLUX.2**: every FLUX.2 model can edit and accept multiple references. See [FLUX.2](../../reference/models/flux-2.md#editing-and-references).
 - **FLUX 3 Image Klein**: editing with up to 10 references and bounding-box regions. See [FLUX 3](../../reference/models/flux-3.md#capabilities).
+- **MiniMax-H3-Image**: editing with up to 16 references at very high resolution; note its territory-restricted license. See [MiniMax-H3-Image](../../reference/models/minimax-h3-image.md).
 - **Qwen-Image-Edit**: single-image editing, with multi-image versions (2509, 2511) and strong bilingual text editing. See [Qwen-Image](../../reference/models/qwen-image.md#editing-models).
 - **Qwen-Image-2.1**: generation and editing in one model, with up to 10 references and annotation-based local edits. Note its non-commercial license.
 

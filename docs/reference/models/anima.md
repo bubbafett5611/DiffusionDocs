@@ -103,6 +103,7 @@ Anima is released under the CircleStone Labs Non-Commercial License. Because it 
 ## Related Pages
 
 - [Model Families](./model-families.md)
+- [Lumina-Image 2.0 And Neta Lumina](./lumina-image-2.md)
 - [Model Compatibility](./compatibility.md)
 - [LoRA Compatibility](../../guides/loras/compatibility.md)
 - [Model-Specific Behavior](../../guides/prompting/model-specific-behavior.md)

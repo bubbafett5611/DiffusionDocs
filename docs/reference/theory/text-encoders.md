@@ -35,6 +35,9 @@ The same visible prompt can become different conditioning when processed by diff
 | Qwen-Image | Qwen2.5-VL-7B |
 | Z-Image | Qwen3-4B |
 | Anima | Qwen3 0.6B |
+| Lumina-Image 2.0 | Gemma-2-2B |
+| MOSS-Image | Qwen3.5-9B |
+| Ideogram 4 | Qwen3-VL-8B-Instruct |
 | Krea 2 | Qwen3-VL-4B-Instruct |
 
 CLIP encoders were trained to match images with short captions and have a 77-token context window. Larger language-model encoders such as T5-XXL and Qwen handle longer, more grammatical descriptions, which is one reason newer models follow detailed natural-language prompts better. See [Model Families](../models/model-families.md) for more detail.
