@@ -74,6 +74,7 @@ Newer models often pair a diffusion transformer with a language model as the tex
 - [FLUX.1 Krea [dev]](./flux-1-krea-dev.md): FLUX.1 [dev]-compatible model tuned for natural photographic aesthetics.
 - [Krea 2 And Krea 2 Turbo](./krea-2.md): Krea's ~12B from-scratch model, with a base checkpoint for training and an 8-step distilled checkpoint for generation.
 - [FLUX.2](./flux-2.md): Black Forest Labs' second generation, with built-in multi-reference editing. Includes the 32B [dev] and the small [klein] models.
+- [FLUX 3](./flux-3.md): BFL's third generation. FLUX 3 Image Klein is a 5.6B open-weight model with editing, 10 references, and bounding-box layout.
 - [Chroma](./chroma.md): Apache 2.0, 8.9B model derived from FLUX.1 [schnell] and retrained as a neutral fine-tuning base.
 - [Qwen-Image](./qwen-image.md): Alibaba Qwen's 20B family known for English and Chinese text rendering, plus editing models and the newer Qwen-Image-2.1.
 - [Z-Image](./z-image.md): Alibaba Tongyi-MAI's 6B Apache 2.0 family, including the 8-step Z-Image-Turbo.

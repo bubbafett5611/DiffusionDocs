@@ -24,7 +24,7 @@ FLUX.2 [dev] is a large (32B) open-weight model for high-end hardware. The [klei
 - **Hosted tiers.** [pro] is the general API model, [flex] exposes steps and guidance, and [max] is BFL's highest-quality tier. BFL lists web-search grounding as a [max]-only feature.
 
 ::: info Newer BFL Models
-BFL has since released FLUX 3 models. Their prompting guides do not necessarily describe FLUX.2 behavior, so check which family a BFL documentation page covers.
+BFL has since released [FLUX 3](./flux-3.md). BFL's current prompting guides describe FLUX 3, so check which family a BFL documentation page covers before applying its advice to FLUX.2.
 :::
 
 ## Architecture

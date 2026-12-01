@@ -31,6 +31,7 @@ The same visible prompt can become different conditioning when processed by diff
 | FLUX.1 | CLIP-L, T5-XXL |
 | FLUX.2 [dev] | Mistral Small 3.2 24B |
 | FLUX.2 [klein] | Qwen3 4B or 8B |
+| FLUX 3 Image Klein | Qwen3-VL-4B-Instruct |
 | Qwen-Image | Qwen2.5-VL-7B |
 | Z-Image | Qwen3-4B |
 | Anima | Qwen3 0.6B |

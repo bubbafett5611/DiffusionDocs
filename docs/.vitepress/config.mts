@@ -131,6 +131,7 @@ const referenceSidebar = [
           { text: 'Chroma', link: '/reference/models/chroma' },
           { text: 'FLUX.1 Krea [dev]', link: '/reference/models/flux-1-krea-dev' },
           { text: 'FLUX.2', link: '/reference/models/flux-2' },
+          { text: 'FLUX 3', link: '/reference/models/flux-3' },
           { text: 'Krea 2 And Krea 2 Turbo', link: '/reference/models/krea-2' },
           { text: 'Qwen-Image', link: '/reference/models/qwen-image' },
           { text: 'Z-Image', link: '/reference/models/z-image' }

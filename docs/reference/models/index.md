@@ -9,7 +9,7 @@ Model capabilities, licenses, compatibility notes, and recommended settings can 
 ## Model Reference Pages
 
 - [Model Families](./model-families.md): SD 1.5, SDXL, SD 3.5, FLUX.1, and newer models
-- Model notes: [Anima](./anima.md), [Chroma](./chroma.md), [FLUX.1 Krea [dev]](./flux-1-krea-dev.md), [FLUX.2](./flux-2.md), [Krea 2 And Krea 2 Turbo](./krea-2.md), [Qwen-Image](./qwen-image.md), [Z-Image](./z-image.md)
+- Model notes: [Anima](./anima.md), [Chroma](./chroma.md), [FLUX.1 Krea [dev]](./flux-1-krea-dev.md), [FLUX.2](./flux-2.md), [FLUX 3](./flux-3.md), [Krea 2 And Krea 2 Turbo](./krea-2.md), [Qwen-Image](./qwen-image.md), [Z-Image](./z-image.md)
 - [Checkpoint Formats](./checkpoint-formats.md)
 - [Compatibility](./compatibility.md)
 - [Licensing And Sources](./licensing-and-sources.md)
