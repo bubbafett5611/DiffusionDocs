@@ -83,6 +83,10 @@ Newer models often pair a diffusion transformer with a language model as the tex
 - [Lumina-Image 2.0 And Neta Lumina](./lumina-image-2.md): compact Apache 2.0 base and its tag-friendly anime fine-tunes.
 - [Z-Image](./z-image.md): Alibaba Tongyi-MAI's 6B Apache 2.0 family, including the 8-step Z-Image-Turbo.
 
+### Hosted Models
+
+Many capable image models are hosted-only and have no downloadable weights. See [Hosted Image Models](../tools/hosted-image-models.md).
+
 ### Other Notable Open Models
 
 New open-weight models appear constantly. These are additional families with native ComfyUI support that were seeing significant use in late 2026 but do not have dedicated pages yet; check each model card for settings and license details.

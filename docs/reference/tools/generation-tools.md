@@ -105,6 +105,8 @@ Diffusers is a Python library, not a beginner-facing generation UI. It is best w
 
 ## Hosted Generation Websites
 
+For the hosted models behind these services, such as GPT Image, Nano Banana, Midjourney, and FLUX 3 Image, see [Hosted Image Models](./hosted-image-models.md).
+
 Hosted services run the models for you. They are usually easier to start with, but they may limit model choice, LoRA use, raw workflow control, API access, privacy, or commercial terms.
 
 ::: warning Hosted Terms Can Change

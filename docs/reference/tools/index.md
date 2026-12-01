@@ -9,6 +9,7 @@ Start with [Generation Tools](./generation-tools.md) for a comparison of local i
 ## Tool Reference
 
 - [Generation Tools](./generation-tools.md)
+- [Hosted Image Models](./hosted-image-models.md)
 
 ## How To Read This Section
 

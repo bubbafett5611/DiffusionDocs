@@ -151,7 +151,8 @@ const referenceSidebar = [
     text: 'Tools',
     items: [
       { text: 'Overview', link: '/reference/tools/' },
-      { text: 'Generation Tools', link: '/reference/tools/generation-tools' }
+      { text: 'Generation Tools', link: '/reference/tools/generation-tools' },
+      { text: 'Hosted Image Models', link: '/reference/tools/hosted-image-models' }
     ],
     collapsed: true
   },
