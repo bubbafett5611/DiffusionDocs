@@ -26,11 +26,13 @@ The 1.0 base release followed earlier preview checkpoints. Several re-uploads us
 
 ## Variants
 
-The model card describes several variants. Check the card for the current release status of each, because previews and later variants were published at different times.
+All three variants have been released, each with several point versions. The model card recommends starting with Turbo.
 
-- **Anima Base**: the general-purpose base model. Best starting point for LoRA training.
-- **Anima Aesthetic**: a fine-tune aimed at a more consistent default art style.
 - **Anima Turbo**: a distilled variant that runs in far fewer steps.
+- **Anima Aesthetic**: a fine-tune aimed at a more consistent default art style.
+- **Anima Base**: the undistilled base model. Best starting point for LoRA training.
+
+Official LoRAs, including a Turbo LoRA for the base model, are published in [`circlestone-labs/Anima-Official-LoRAs`](https://huggingface.co/circlestone-labs/Anima-Official-LoRAs).
 
 ## How It Differs From SDXL Anime Models
 
@@ -44,16 +46,16 @@ The practical consequence: existing SDXL LoRAs, embeddings, and ControlNets will
 
 ## Recommended Settings
 
-These come from the model card and the official ComfyUI template for Anima Base 1.0. They are starting points, not limits.
+These come from the model card. They are starting points, not limits.
 
-| Variant | Steps | CFG | Sampler |
-| --- | --- | --- | --- |
-| Base | 30–50 | 4–5 | `er_sde` |
-| Turbo / Aesthetic | 8–12 | 1 | `euler` |
+| Variant | Steps | CFG |
+| --- | --- | --- |
+| Base, Aesthetic | 30–50 | 4–5 |
+| Turbo | 8–12 | 1 |
 
-- Resolution around 1 megapixel, such as 1024×1024 or 896×1152.
-- The official ComfyUI template uses the `simple` scheduler.
-- According to the model card, `er_sde` gives a neutral style with flat colors and sharp lines, while `euler` is somewhat more varied.
+- Resolution from 512×512 to 1536×1536; around 1 megapixel (such as 1024×1024) is a safe default.
+- The model card names `er_sde` as the default sampler, for a neutral style with flat colors and sharp lines. It also lists `euler_a`, `dpmpp_2m_sde_gpu`, and `euler` as options.
+- ComfyUI's official templates use the `simple` scheduler.
 
 With CFG at 1, negative prompts have no effect. See [Classifier-Free Guidance](../theory/classifier-free-guidance.md).
 
@@ -63,13 +65,20 @@ Anima was trained on Danbooru-style tags, natural-language captions, and combina
 
 - Write tags in lowercase with spaces instead of underscores, for example `long hair` rather than `long_hair`. Score tags such as `score_7` are the exception.
 - The model card suggests this tag order: quality/meta/year/safety tags, subject count (`1girl`, `1boy`), character, series, artist, then general tags.
+- Prefix artist names with `@`.
 - You can follow tags with a natural-language sentence for composition or details tags express poorly.
 
-The official ComfyUI template uses this negative prompt for the base model:
+The model card suggests starting prompts with a quality prefix and using a matching negative prompt:
 
 ```text
-worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia
+masterpiece, best quality, score_7, safe,
 ```
+
+```text
+worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration
+```
+
+Do not use `score_` tags with Anima Aesthetic; the card advises against it.
 
 The [Booru Tag Browser](../../booru-tag-browser.md) can help you check tag spelling and popularity. The model's anime training data has a stated knowledge cutoff of September 2025, so newer characters or series may be unknown.
 
@@ -88,7 +97,7 @@ The model card states:
 ## License
 
 ::: warning Non-Commercial Weights
-Anima is released under the CircleStone Labs Non-Commercial License. Because it is derived from Cosmos-Predict2, NVIDIA's Open Model License terms also apply. According to the model card, generated images may be used commercially, but serving the model in a paid service, selling derivative weights, or powering a monetized product requires a separate commercial license. Read the license on the model card before any commercial use.
+Anima is released under the CircleStone Labs Non-Commercial License. Because it is derived from Cosmos-Predict2, NVIDIA's Open Model License terms also apply to it as a derivative model. According to the model card and license, generated images may be used commercially, such as for selling images or paid commissions. Running the model as a paid API or platform, or embedding it in a monetized product, requires a separate commercial license. The license has been revised over time, so read the current version on the model card before any commercial use.
 :::
 
 ## Related Pages

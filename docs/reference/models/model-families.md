@@ -62,6 +62,8 @@ A family from Black Forest Labs built on a 12-billion-parameter rectified-flow t
 - **FLUX.1 Kontext [dev]**: image-editing variant guided by a reference image and instruction.
 - **FLUX.1 Krea [dev]**: an aesthetics-focused variant developed with Krea. See [FLUX.1 Krea [dev]](./flux-1-krea-dev.md).
 
+Community derivatives exist too, such as [Chroma](./chroma.md). FLUX.1 is a different architecture from its successor, [FLUX.2](./flux-2.md).
+
 Guidance-distilled FLUX.1 models use a separate "distilled guidance" value rather than classic classifier-free guidance, and typically run with CFG at 1, which also means negative prompts have no effect unless a workflow adds true CFG back. See [Classifier-Free Guidance](../theory/classifier-free-guidance.md).
 
 ### Newer Open Models
@@ -71,6 +73,10 @@ Newer models often pair a diffusion transformer with a language model as the tex
 - [Anima](./anima.md): ~2B anime and illustration model built on Cosmos-Predict2, prompted with tags or natural language.
 - [FLUX.1 Krea [dev]](./flux-1-krea-dev.md): FLUX.1 [dev]-compatible model tuned for natural photographic aesthetics.
 - [Krea 2 And Krea 2 Turbo](./krea-2.md): Krea's ~12B from-scratch model, with a base checkpoint for training and an 8-step distilled checkpoint for generation.
+- [FLUX.2](./flux-2.md): Black Forest Labs' second generation, with built-in multi-reference editing. Includes the 32B [dev] and the small [klein] models.
+- [Chroma](./chroma.md): Apache 2.0, 8.9B model derived from FLUX.1 [schnell] and retrained as a neutral fine-tuning base.
+- [Qwen-Image](./qwen-image.md): Alibaba Qwen's 20B family known for English and Chinese text rendering, plus editing models and the newer Qwen-Image-2.1.
+- [Z-Image](./z-image.md): Alibaba Tongyi-MAI's 6B Apache 2.0 family, including the 8-step Z-Image-Turbo.
 
 ## Base Models, Fine-Tunes, And Derivatives
 

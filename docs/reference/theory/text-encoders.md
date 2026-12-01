@@ -29,6 +29,10 @@ The same visible prompt can become different conditioning when processed by diff
 | SDXL | CLIP ViT-L + OpenCLIP ViT-bigG |
 | SD 3.5 | CLIP-L, CLIP-G, T5-XXL |
 | FLUX.1 | CLIP-L, T5-XXL |
+| FLUX.2 [dev] | Mistral Small 3.2 24B |
+| FLUX.2 [klein] | Qwen3 4B or 8B |
+| Qwen-Image | Qwen2.5-VL-7B |
+| Z-Image | Qwen3-4B |
 | Anima | Qwen3 0.6B |
 | Krea 2 | Qwen3-VL-4B-Instruct |
 

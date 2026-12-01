@@ -42,7 +42,7 @@ Readable text is hard because many diffusion workflows model text as visual text
 
 Better options:
 
-- use a model or hosted system with stronger text rendering
+- use a model or hosted system with stronger text rendering, such as [Qwen-Image](../models/qwen-image.md) or [FLUX.2](../models/flux-2.md) among open models (check current model cards)
 - keep text short and large
 - generate the image without text and add typography in a design tool
 - inpaint text areas with a dedicated workflow

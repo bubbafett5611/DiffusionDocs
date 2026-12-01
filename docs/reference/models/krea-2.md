@@ -30,7 +30,7 @@ Train LoRAs on Raw, generate with Turbo. Both share one architecture, so adapter
 | CFG | 3.5 (full CFG) | Off |
 | Typical use | Fine-tuning, LoRA training | Generation |
 
-Settings above are the recommendations in the official repository README. Raw is trained for resolutions up to about 1K; Turbo generates from about 1K to 2K.
+Settings above are the recommendations in the official repository README. Raw is trained for resolutions up to about 1K and is not recommended for direct inference; Turbo generates from about 1K to 2K. Diffusers support is provided through `Krea2Pipeline`.
 
 Krea's guidance is to **train on Raw and run on Turbo**. Raw has not been distilled, so it is a cleaner target for training, and the shared architecture lets those adapters load on Turbo.
 
@@ -74,7 +74,7 @@ A 12B-parameter transformer in BF16 is a large download and needs substantial VR
 ## License
 
 ::: warning Community License With A Revenue Threshold
-The weights use the Krea 2 Community License Agreement. Commercial use is permitted below a revenue threshold of US $1,000,000 over the trailing twelve months; above it, an enterprise license is required. The license also requires deployers to implement content filtering. Some press coverage mentions additional conditions, so read the [license](https://krea.ai/krea-2-licensing) directly before commercial use. The repository's code is separately licensed under Apache 2.0.
+The weights use the Krea 2 Community License Agreement. Commercial use is permitted only while your organization's total annual revenue, including affiliates, is below US $1,000,000 over the trailing twelve months; above it, an enterprise license is required. Other obligations include content filtering, a notice file when distributing the model, and naming: distributed derivative models must have names that start with "Krea". Read the [license](https://krea.ai/krea-2-licensing) directly before commercial use. The repository's code is separately licensed under Apache 2.0.
 :::
 
 ## Related Pages
