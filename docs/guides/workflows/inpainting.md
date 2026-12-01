@@ -45,6 +45,17 @@ the same person with a natural left hand resting on the table, matching warm ind
 
 Avoid describing the whole image unless the tool expects a full-scene prompt. Too much unrelated prompt text can cause the inpainted area to fight the surrounding image.
 
+## Mask Blur And Masked-Area Mode
+
+Two settings have a large effect on seams and detail:
+
+- **Mask blur or feathering** softens the mask edge so the new content blends into the old. Too little blur leaves hard seams; too much lets the change bleed outward.
+- **Masked area vs whole image.** AUTOMATIC1111-style UIs offer "Inpaint area: Only masked", which crops around the mask (plus padding), works at full resolution on that crop, then pastes it back. This gives small regions, such as faces and hands, much more detail. In ComfyUI, crop-and-stitch custom nodes do the same job. Whole-image inpainting keeps more global context but spends resolution on the entire picture.
+
+## Inpainting Models
+
+Any model can inpaint by noising only the masked region, but dedicated inpainting checkpoints usually blend better because they were trained to see the mask and the surrounding image as extra inputs. Examples include the Stable Diffusion 1.5 inpainting model, SDXL inpainting checkpoints, and FLUX.1 Fill [dev]. Use the inpainting model that matches your base family.
+
 ## Strength And Context
 
 Low strength can preserve too much of the broken region. High strength can ignore the surrounding image. If the edit creates seams, try more mask padding, lower strength, or a prompt that explicitly matches lighting and material.
@@ -54,5 +65,5 @@ For difficult repairs, make several small passes instead of one huge mask. Fix s
 :::
 
 ::: warning Keep Expectations Local
-Inpainting is best for localized changes. If the whole composition is wrong, text-to-image or image-to-image is often a better starting point.
+Inpainting is best for localized changes. If the whole composition is wrong, text-to-image or image-to-image is often a better starting point. If the change is easy to describe but hard to mask, try [instruction-based editing](./instruction-editing.md).
 :::

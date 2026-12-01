@@ -11,6 +11,7 @@ Treat a workflow as a repeatable recipe: inputs, model choices, conditioning, sa
 - [Text-To-Image](./text-to-image.md)
 - [Image-To-Image](./image-to-image.md)
 - [Inpainting](./inpainting.md)
+- [Instruction-Based Editing](./instruction-editing.md)
 - [Upscaling And Refinement](./upscaling-refinement.md)
 
 ## Basic Pipeline
@@ -38,7 +39,8 @@ Most image-generation workflows include:
 
 - intent: what the image needs to accomplish
 - model: the checkpoint or hosted system doing the generation
-- conditioning: prompts, masks, images, LoRAs, control maps, or references
+- conditioning: prompts, masks, images, control maps, or references
+- adapters: LoRAs or other add-ons that modify the model
 - sampling: steps, sampler, scheduler, guidance, seed, and size
 - review: selecting candidates and identifying failures
 - refinement: inpainting, image-to-image, upscaling, or post-processing
@@ -48,6 +50,6 @@ The more complex the workflow, the more important it is to save state. A good Co
 
 ## Start Simple, Then Add Control
 
-Begin with text-to-image when you are learning a model. Add image-to-image when you need to preserve a composition. Add inpainting when a specific region needs repair. Add upscaling and refinement after the composition is already worth keeping.
+Begin with text-to-image when you are learning a model. Add image-to-image when you need to preserve a composition. Add inpainting when a specific region needs repair, or an [editing model](./instruction-editing.md) when the change is easier to describe than to mask. Add upscaling and refinement after the composition is already worth keeping.
 
 Advanced controls such as pose maps, depth maps, regional prompting, and multi-stage node graphs are powerful, but each adds another possible failure point. Add them when they solve a specific problem, not because every workflow needs them.

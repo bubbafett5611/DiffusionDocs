@@ -74,6 +74,7 @@ const guidesSidebar = [
       { text: 'Text-To-Image', link: '/guides/workflows/text-to-image' },
       { text: 'Image-To-Image', link: '/guides/workflows/image-to-image' },
       { text: 'Inpainting', link: '/guides/workflows/inpainting' },
+      { text: 'Instruction-Based Editing', link: '/guides/workflows/instruction-editing' },
       { text: 'Upscaling And Refinement', link: '/guides/workflows/upscaling-refinement' }
     ],
     collapsed: true
