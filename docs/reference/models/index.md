@@ -8,7 +8,8 @@ Model capabilities, licenses, compatibility notes, and recommended settings can 
 
 ## Model Reference Pages
 
-- [Model Families](./model-families.md)
+- [Model Families](./model-families.md): SD 1.5, SDXL, SD 3.5, FLUX.1, and newer models
+- Model notes: [Anima](./anima.md), [FLUX.1 Krea [dev]](./flux-1-krea-dev.md), [Krea 2 And Krea 2 Turbo](./krea-2.md)
 - [Checkpoint Formats](./checkpoint-formats.md)
 - [Compatibility](./compatibility.md)
 - [Licensing And Sources](./licensing-and-sources.md)

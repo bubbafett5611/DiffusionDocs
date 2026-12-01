@@ -95,7 +95,7 @@ const guidesSidebar = [
       { text: 'Overview', link: '/guides/loras/' },
       { text: 'What Are LoRAs?', link: '/guides/loras/what-are-loras' },
       { text: 'Trigger Words And Weights', link: '/guides/loras/trigger-words-and-weights' },
-      { text: 'Compatibility', link: '/guides/loras/compatibility' },
+      { text: 'LoRA Compatibility', link: '/guides/loras/compatibility' },
       { text: 'Stacking LoRAs', link: '/guides/loras/stacking-loras' },
       { text: 'LoRA Troubleshooting', link: '/guides/loras/troubleshooting' }
     ],
@@ -122,8 +122,17 @@ const referenceSidebar = [
     items: [
       { text: 'Overview', link: '/reference/models/' },
       { text: 'Model Families', link: '/reference/models/model-families' },
+      {
+        text: 'Model Notes',
+        collapsed: true,
+        items: [
+          { text: 'Anima', link: '/reference/models/anima' },
+          { text: 'FLUX.1 Krea [dev]', link: '/reference/models/flux-1-krea-dev' },
+          { text: 'Krea 2 And Krea 2 Turbo', link: '/reference/models/krea-2' }
+        ]
+      },
       { text: 'Checkpoint Formats', link: '/reference/models/checkpoint-formats' },
-      { text: 'Compatibility', link: '/reference/models/compatibility' },
+      { text: 'Model Compatibility', link: '/reference/models/compatibility' },
       { text: 'Licensing And Sources', link: '/reference/models/licensing-and-sources' }
     ],
     collapsed: true

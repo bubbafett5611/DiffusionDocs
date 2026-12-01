@@ -39,6 +39,8 @@ The table below is a starting map, not a ranking. It lists widely used open-weig
 
 LoRAs, embeddings, and control models trained for one row generally do not work on another row, even when both load in the same tool.
 
+Primary sources: [SD 1.5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5), [SDXL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), [SD 3.5 Large](https://huggingface.co/stabilityai/stable-diffusion-3.5-large), [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev), [FLUX.1 [schnell]](https://huggingface.co/black-forest-labs/FLUX.1-schnell).
+
 ### Stable Diffusion 1.5
 
 An early, widely fine-tuned latent diffusion model from Stability AI's Stable Diffusion line. It is small enough to run on modest GPUs and still has a large archive of community checkpoints and LoRAs. It was trained around 512×512, so larger images usually need a hires-fix or upscale pass. License: CreativeML Open RAIL-M.
@@ -58,9 +60,17 @@ A family from Black Forest Labs built on a 12-billion-parameter rectified-flow t
 - **FLUX.1 [schnell]**: few-step distilled variant, Apache 2.0.
 - **FLUX.1 [dev]**: guidance-distilled variant under the FLUX.1 [dev] Non-Commercial License.
 - **FLUX.1 Kontext [dev]**: image-editing variant guided by a reference image and instruction.
-- **FLUX.1 Krea [dev]**: an aesthetics-focused variant developed with Krea.
+- **FLUX.1 Krea [dev]**: an aesthetics-focused variant developed with Krea. See [FLUX.1 Krea [dev]](./flux-1-krea-dev.md).
 
 Guidance-distilled FLUX.1 models use a separate "distilled guidance" value rather than classic classifier-free guidance, and typically run with CFG at 1, which also means negative prompts have no effect unless a workflow adds true CFG back. See [Classifier-Free Guidance](../theory/classifier-free-guidance.md).
+
+### Newer Open Models
+
+Newer models often pair a diffusion transformer with a language model as the text encoder, and many use a 16-channel latent space. Each has its own adapter ecosystem. Individual model notes:
+
+- [Anima](./anima.md): ~2B anime and illustration model built on Cosmos-Predict2, prompted with tags or natural language.
+- [FLUX.1 Krea [dev]](./flux-1-krea-dev.md): FLUX.1 [dev]-compatible model tuned for natural photographic aesthetics.
+- [Krea 2 And Krea 2 Turbo](./krea-2.md): Krea's ~12B from-scratch model, with a base checkpoint for training and an 8-step distilled checkpoint for generation.
 
 ## Base Models, Fine-Tunes, And Derivatives
 
