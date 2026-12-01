@@ -1,4 +1,7 @@
 ---
+title: Diffusion Docs
+titleTemplate: Practical Reference for Diffusion Image Generation
+description: Practical, tool-agnostic reference for diffusion image generation. Learn workflows, prompting, LoRAs, samplers, schedulers, model families, and troubleshooting.
 layout: home
 
 hero:
@@ -7,7 +10,7 @@ hero:
   tagline: "Technically grounded workflows, troubleshooting, and reference material for modern diffusion tools."
   image:
     src: /images/Logo.png
-    alt: VitePress
+    alt: Diffusion Docs logo
   actions:
     - theme: brand
       text: Getting Started

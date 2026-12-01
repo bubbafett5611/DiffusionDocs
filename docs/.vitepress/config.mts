@@ -1,8 +1,50 @@
-import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { createBuildTimeDiagramsPlugin } from 'vitepress-plugin-diagrams'
 
 // https://vitepress.dev/reference/site-config
 const base = '/DiffusionDocs/'
+const siteTitle = 'Diffusion Docs'
+const siteDescription =
+  'Practical, tool-agnostic reference for diffusion image generation: workflows, prompting, LoRAs, samplers, model families, and troubleshooting.'
+// Public origin + base. Used for canonical URLs, the sitemap, and social cards.
+const siteUrl = `https://bubbafett5611.github.io${base}`
+const socialImage = `${siteUrl}images/og-card.png`
+
+/**
+ * Builds a fallback meta description from the first prose paragraph of a page,
+ * so every page gets a unique description even without `description` frontmatter.
+ */
+function extractDescription(markdown: string): string | undefined {
+  const body = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/, '')
+  const parts: string[] = []
+  for (const raw of body.split(/\n\s*\n/)) {
+    const block = raw.trim()
+    if (!block) continue
+    // Stop at the first section heading so descriptions come from the intro only.
+    if (/^##/.test(block)) break
+    if (/^(#|:::|<|```|\||-|\*|\d+\.|>|!\[)/.test(block)) continue
+    parts.push(
+      block
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/[`*_]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    if (parts.join(' ').length >= 110) break
+  }
+  const text = parts.join(' ')
+  if (text.length < 40) return undefined
+  if (text.length <= 160) return text
+  const cut = text.slice(0, 157)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}...`
+}
+
+function pageUrl(relativePath: string): string {
+  const path = relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+  return `${siteUrl}${path}`
+}
 
 const { configureMarkdown, vitePlugin } = createBuildTimeDiagramsPlugin({
   diagramsDir: 'docs/public/diagrams',
@@ -128,9 +170,16 @@ const referenceSidebar = [
 ]
 
 export default defineConfig({
-  title: "Diffusion Docs",
-  description: "Technically grounded workflows, troubleshooting, and reference material for modern diffusion tools.",
+  lang: 'en-US',
+  title: siteTitle,
+  description: siteDescription,
   base,
+  srcExclude: ['public/**', 'README.md'],
+  cleanUrls: true,
+  lastUpdated: true,
+  sitemap: {
+    hostname: siteUrl
+  },
   markdown: {
     config: (md) => configureMarkdown(md)
   },
@@ -138,9 +187,21 @@ export default defineConfig({
     plugins: [vitePlugin()]
   },
   themeConfig: {
-    logo: 'public/images/logo.png',
-        search: {
+    logo: { src: '/images/Logo.png', alt: 'Diffusion Docs logo' },
+    search: {
       provider: 'local'
+    },
+    editLink: {
+      pattern: 'https://github.com/bubbafett5611/DiffusionDocs/edit/main/docs/:path',
+      text: 'Suggest a correction on GitHub'
+    },
+    lastUpdated: {
+      text: 'Last updated',
+      formatOptions: { dateStyle: 'medium' }
+    },
+    footer: {
+      message: 'Released under the MIT License. Corrections and contributions welcome.',
+      copyright: 'Diffusion Docs contributors'
     },
     // https://vitepress.dev/reference/default-theme-config
     nav: [
@@ -177,5 +238,66 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/bubbafett5611/DiffusionDocs' }
     ]
   },
-  head: [['link', { rel: 'icon', href: 'images/favicon/favicon.ico' }]]
+  head: [
+    ['link', { rel: 'icon', href: `${base}images/favicon/favicon.ico`, sizes: 'any' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${base}images/favicon/favicon-32x32.png` }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}images/favicon/apple-touch-icon.png` }],
+    ['link', { rel: 'manifest', href: `${base}images/favicon/site.webmanifest` }],
+    ['meta', { name: 'theme-color', content: '#646cff' }],
+    ['meta', { property: 'og:site_name', content: siteTitle }],
+    ['meta', { property: 'og:locale', content: 'en_US' }],
+    ['meta', { property: 'og:image', content: socialImage }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: socialImage }]
+  ],
+
+  transformPageData(pageData, { siteConfig }) {
+    if (pageData.frontmatter.description || pageData.isNotFound) return
+    try {
+      const source = readFileSync(join(siteConfig.srcDir, pageData.relativePath), 'utf8')
+      const description = extractDescription(source)
+      if (description) pageData.description = description
+    } catch {
+      // Keep the site-wide description if the source cannot be read.
+    }
+  },
+
+  transformHead({ pageData }) {
+    if (pageData.isNotFound) return []
+    const isHome = pageData.relativePath === 'index.md'
+    const url = pageUrl(pageData.relativePath)
+    const title = isHome ? siteTitle : `${pageData.title} | ${siteTitle}`
+    const description = pageData.description || siteDescription
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:type', content: isHome ? 'website' : 'article' }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }]
+    ]
+    const jsonLd = isHome
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: siteTitle,
+          url: siteUrl,
+          description
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: pageData.title,
+          description,
+          url,
+          inLanguage: 'en-US',
+          ...(pageData.lastUpdated ? { dateModified: new Date(pageData.lastUpdated).toISOString() } : {}),
+          isPartOf: { '@type': 'WebSite', name: siteTitle, url: siteUrl }
+        }
+    head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)])
+    return head
+  }
 })

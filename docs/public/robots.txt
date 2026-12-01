@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bubbafett5611.github.io/DiffusionDocs/sitemap.xml
