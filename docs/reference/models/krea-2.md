@@ -38,6 +38,10 @@ Krea's guidance is to **train on Raw and run on Turbo**. Raw has not been distil
 Krea's hosted platform and some API providers list tiers such as "Krea 2 Large" and "Krea 2 Medium". Krea has not stated that these are identical to the open Raw and Turbo checkpoints, so do not assume hosted results match a local workflow exactly.
 :::
 
+::: info Newer Hosted Krea Models
+Krea has since launched Krea 3 on its hosted platform. This page covers only the Krea 2 open-weight checkpoints.
+:::
+
 ## Architecture Notes
 
 - **From scratch.** Krea 2 does not inherit from FLUX.1 or from [FLUX.1 Krea [dev]](./flux-1-krea-dev.md), despite the name.

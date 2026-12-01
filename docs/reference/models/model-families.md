@@ -78,6 +78,24 @@ Newer models often pair a diffusion transformer with a language model as the tex
 - [Qwen-Image](./qwen-image.md): Alibaba Qwen's 20B family known for English and Chinese text rendering, plus editing models and the newer Qwen-Image-2.1.
 - [Z-Image](./z-image.md): Alibaba Tongyi-MAI's 6B Apache 2.0 family, including the 8-step Z-Image-Turbo.
 
+### Other Notable Open Models
+
+New open-weight models appear constantly. These are additional families with native ComfyUI support that were seeing significant use in late 2026. They do not have dedicated pages yet; check each model card for settings and license details.
+
+| Model | Developer | License | Notes |
+| --- | --- | --- | --- |
+| [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | MiniMax | Community license | 33B; generation + editing; very large text encoder |
+| [MOSS-Image](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) | OpenMOSS | Apache 2.0 | Qwen3.5-9B encoder; community fine-tunes emerging |
+| [Ideogram 4](https://huggingface.co/ideogram-ai/ideogram-4-fp8) | Ideogram | Non-commercial (gated) | ~9B; known for typography |
+| [HiDream-I1 / O1](https://huggingface.co/HiDream-ai/HiDream-O1-Image) | HiDream.ai | MIT | O1 is a pixel-space model with no VAE |
+| [Fibo 2.0](https://huggingface.co/briaai/Fibo-2.0-dev) | Bria AI | Non-commercial (check card) | ~8B; structured prompts; editing variant |
+| [ERNIE-Image](https://huggingface.co/baidu/ERNIE-Image) | Baidu | Apache 2.0 | 8B; 8-step Turbo variant |
+| [Ming-Image Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) | inclusionAI | MIT | 6B; UI, infographic, and design images |
+| [Lumina-Image 2.0](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | Alpha-VLLM | Apache 2.0 | Gemma-2-2B encoder; base of the Neta Lumina anime fine-tunes |
+| [HunyuanImage 2.1 / 3.0](https://huggingface.co/tencent/HunyuanImage-3.0) | Tencent | Tencent Hunyuan Community | 3.0 is an 80B mixture-of-experts model |
+
+Many of these share components with each other, such as the FLUX.2 VAE or Qwen3-VL text encoders. As with the families above, shared parts do not make LoRAs interchangeable.
+
 ## Base Models, Fine-Tunes, And Derivatives
 
 A base model is a broad foundation trained to support many prompts. A fine-tune continues training from a base model to shift behavior toward a domain, style, subject type, or workflow. A derivative may include merges, distillation, quantization, or other transformations.
